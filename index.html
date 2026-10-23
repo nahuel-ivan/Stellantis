@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Portal de Proyectos | Stellantis</title>
+    <title>Stellantis | Portal de Proyectos</title>
 
     <style>
         * {
@@ -13,517 +12,534 @@
             padding: 0;
         }
 
+        :root {
+            --azul-oscuro: #071426;
+            --azul: #12345a;
+            --celeste: #4ea5ff;
+            --blanco: #ffffff;
+            --texto: #dce7f5;
+            --texto-secundario: #a9bad0;
+        }
+
         body {
             font-family: "Segoe UI", Arial, sans-serif;
             min-height: 100vh;
-            color: #ffffff;
+            color: var(--blanco);
             background:
-                radial-gradient(circle at 15% 20%, rgba(30, 100, 180, 0.25), transparent 35%),
-                radial-gradient(circle at 85% 80%, rgba(0, 150, 220, 0.14), transparent 35%),
-                linear-gradient(135deg, #071426, #0b1e35 55%, #071426);
-            display: flex;
-            flex-direction: column;
+                radial-gradient(
+                    circle at 15% 10%,
+                    rgba(32, 100, 173, 0.30),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 90% 85%,
+                    rgba(32, 100, 173, 0.20),
+                    transparent 35%
+                ),
+                linear-gradient(135deg, #06101e, #0b1d33 55%, #071426);
+            padding: 30px 20px;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
         }
 
         /* ENCABEZADO */
 
-        header {
-            width: 100%;
-            padding: 25px 6%;
+        .encabezado {
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             gap: 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        .logo-area {
+        .marca {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
         }
 
-        /* LOGO DE FLUJO */
-
-        .logo-flujo {
-            width: 55px;
-            height: 55px;
-            min-width: 55px;
+        .logo {
+            width: 48px;
+            height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            border-radius: 12px;
-            background: linear-gradient(145deg, #ffffff, #dce5f0);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(125, 190, 255, 0.5);
+            border-radius: 14px;
+            background: rgba(78, 165, 255, 0.12);
         }
 
-        .logo-flujo svg {
-            width: 43px;
-            height: 43px;
-            display: block;
+        .logo svg {
+            width: 30px;
+            height: 30px;
         }
 
-        .titulo-header h1 {
-            font-size: 23px;
+        .marca h2 {
+            font-size: 17px;
             font-weight: 600;
             letter-spacing: 0.3px;
         }
 
-        .titulo-header p {
+        .marca p {
             margin-top: 4px;
-            color: #9fb2c9;
-            font-size: 13px;
+            color: var(--texto-secundario);
+            font-size: 12px;
         }
 
         .estado {
             display: flex;
             align-items: center;
-            gap: 9px;
-            color: #c5d4e5;
-            font-size: 13px;
+            gap: 8px;
+            color: #c8d8e9;
+            font-size: 12px;
             white-space: nowrap;
         }
 
-        .punto-verde {
+        .punto {
             width: 8px;
             height: 8px;
-            background: #35d49a;
             border-radius: 50%;
-            box-shadow: 0 0 10px rgba(53, 212, 154, 0.7);
+            background: #42d392;
+            box-shadow: 0 0 10px rgba(66, 211, 146, 0.5);
         }
 
-        /* CONTENIDO PRINCIPAL */
-
-        main {
-            width: 100%;
-            max-width: 1200px;
-            margin: auto;
-            padding: 65px 25px 75px;
-            flex: 1;
-        }
+        /* PRESENTACIÓN */
 
         .presentacion {
             text-align: center;
-            margin-bottom: 55px;
+            padding: 65px 15px 45px;
         }
 
-        .titulo-stellantis {
-            font-family: "Helvetica Neue", Arial, sans-serif;
-            font-size: 43px;
-            font-weight: 300;
-            letter-spacing: 12px;
-            color: #ffffff;
+        .presentacion .etiqueta {
+            display: inline-block;
+            padding: 7px 13px;
+            border: 1px solid rgba(100, 175, 255, 0.28);
+            border-radius: 30px;
+            background: rgba(78, 165, 255, 0.08);
+            color: #9ecfff;
+            font-size: 11px;
+            letter-spacing: 2px;
             text-transform: uppercase;
             margin-bottom: 20px;
-            padding-left: 12px;
-            text-shadow: 0 0 25px rgba(100, 170, 255, 0.18);
+        }
+
+        .presentacion h1 {
+            font-size: clamp(38px, 7vw, 68px);
+            font-weight: 300;
+            letter-spacing: 9px;
+            line-height: 1.2;
+        }
+
+        .presentacion h1 span {
+            color: #80bdff;
+            font-weight: 600;
         }
 
         .presentacion h2 {
-            font-size: 25px;
-            font-weight: 500;
-            margin-bottom: 12px;
+            margin-top: 17px;
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--texto);
         }
 
         .presentacion p {
-            color: #9fb2c9;
-            font-size: 15px;
+            max-width: 580px;
+            margin: 12px auto 0;
+            color: var(--texto-secundario);
+            font-size: 14px;
             line-height: 1.7;
         }
 
         /* TARJETAS */
 
-        .proyectos {
+        .seccion-titulo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #eaf3ff;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .seccion-titulo::before {
+            content: "";
+            display: block;
+            width: 4px;
+            height: 19px;
+            border-radius: 5px;
+            background: var(--celeste);
+        }
+
+        .tarjetas {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .tarjeta {
-            position: relative;
-            overflow: hidden;
             display: flex;
             flex-direction: column;
-            min-height: 300px;
-            padding: 30px 27px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.055);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+            align-items: flex-start;
+            min-height: 255px;
+            padding: 25px;
+            border: 1px solid rgba(180, 210, 245, 0.13);
+            border-radius: 17px;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.075),
+                rgba(255, 255, 255, 0.025)
+            );
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
             transition:
-                transform 0.3s ease,
-                border-color 0.3s ease,
-                background 0.3s ease,
-                box-shadow 0.3s ease;
-        }
-
-        .tarjeta::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #4ca8ff, #67d7ff);
-            opacity: 0.8;
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                background 0.25s ease;
         }
 
         .tarjeta:hover {
-            transform: translateY(-8px);
-            border-color: rgba(93, 174, 255, 0.5);
-            background: rgba(255, 255, 255, 0.085);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            transform: translateY(-5px);
+            border-color: rgba(100, 175, 255, 0.45);
+            background: linear-gradient(
+                145deg,
+                rgba(78, 165, 255, 0.13),
+                rgba(255, 255, 255, 0.035)
+            );
         }
 
         .icono {
-            width: 58px;
-            height: 58px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 24px;
-            border: 1px solid rgba(111, 182, 255, 0.22);
-            border-radius: 15px;
-            background: rgba(66, 145, 230, 0.13);
-            font-size: 28px;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(100, 175, 255, 0.24);
+            border-radius: 13px;
+            background: rgba(78, 165, 255, 0.10);
+            font-size: 23px;
         }
 
         .tarjeta h3 {
-            margin-bottom: 12px;
-            font-size: 21px;
+            margin-bottom: 11px;
+            color: #f5f9ff;
+            font-size: 17px;
             font-weight: 600;
         }
 
         .tarjeta p {
             flex: 1;
-            margin-bottom: 27px;
-            color: #aabbd0;
-            font-size: 14px;
+            margin-bottom: 22px;
+            color: var(--texto-secundario);
+            font-size: 13px;
             line-height: 1.7;
         }
 
         .boton {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 20px;
             width: 100%;
-            padding: 13px 18px;
-            border: 1px solid rgba(130, 190, 255, 0.35);
-            border-radius: 10px;
-            background: linear-gradient(135deg, #1765b4, #2488d7);
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 600;
+            padding: 12px 15px;
+            border: 1px solid rgba(100, 175, 255, 0.32);
+            border-radius: 9px;
+            background: rgba(35, 105, 180, 0.18);
+            color: #dceeff;
             text-decoration: none;
-            transition: background 0.25s ease, transform 0.25s ease;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s ease;
         }
 
         .boton:hover {
-            background: linear-gradient(135deg, #2479cb, #32a0ed);
-            transform: translateY(-2px);
+            background: rgba(48, 132, 220, 0.35);
         }
 
         .flecha {
-            font-size: 17px;
-            transition: transform 0.25s ease;
+            color: #8dc5ff;
+            font-size: 19px;
+            transition: transform 0.2s ease;
         }
 
         .boton:hover .flecha {
             transform: translateX(4px);
         }
 
-        /* PIE DE PÁGINA */
+        /* PIE */
 
         footer {
-            width: 100%;
-            padding: 22px 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.09);
-            text-align: center;
-            color: #71859d;
-            font-size: 12px;
-            line-height: 1.8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 45px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.10);
+            color: #8398b2;
+            font-size: 11px;
         }
 
         footer .firma {
-            color: #536b85;
-            font-size: 10px;
-            letter-spacing: 0.4px;
+            color: #a9bad0;
+            letter-spacing: 0.3px;
         }
 
-        /* TABLETS Y CELULARES */
+        /* ADAPTACIÓN A PANTALLAS */
 
-        @media (max-width: 700px) {
-            header {
-                padding: 18px 5%;
+        @media (max-width: 900px) {
+            .tarjetas {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 20px 14px;
             }
 
-            .logo-area {
-                gap: 12px;
+            .encabezado {
+                align-items: flex-start;
             }
 
-            .logo-flujo {
-                width: 45px;
-                height: 45px;
-                min-width: 45px;
-                border-radius: 10px;
+            .logo {
+                width: 42px;
+                height: 42px;
             }
 
-            .logo-flujo svg {
-                width: 36px;
-                height: 36px;
-            }
-
-            .titulo-header h1 {
-                font-size: 17px;
-            }
-
-            .titulo-header p {
-                font-size: 11px;
+            .marca h2 {
+                font-size: 15px;
             }
 
             .estado {
-                display: none;
-            }
-
-            main {
-                padding: 45px 18px 55px;
+                font-size: 10px;
+                padding-top: 5px;
             }
 
             .presentacion {
-                margin-bottom: 35px;
+                padding: 50px 5px 35px;
             }
 
-            .titulo-stellantis {
-                font-size: 30px;
-                letter-spacing: 7px;
-                padding-left: 7px;
-                margin-bottom: 18px;
+            .presentacion h1 {
+                letter-spacing: 5px;
             }
 
             .presentacion h2 {
-                font-size: 22px;
+                font-size: 19px;
             }
 
-            .presentacion p {
-                font-size: 14px;
-            }
-
-            .proyectos {
+            .tarjetas {
                 grid-template-columns: 1fr;
-                gap: 20px;
             }
 
             .tarjeta {
-                min-height: 270px;
-                padding: 25px;
+                min-height: 230px;
             }
 
             footer {
-                padding: 18px 12px;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .titulo-stellantis {
-                font-size: 25px;
-                letter-spacing: 5px;
-                padding-left: 5px;
-            }
-
-            .titulo-header h1 {
-                font-size: 15px;
+                flex-direction: column;
+                align-items: flex-start;
+                margin-top: 32px;
             }
         }
     </style>
 </head>
 
 <body>
+    <main class="contenedor">
 
-    <!-- ENCABEZADO -->
-
-    <header>
-        <div class="logo-area">
-
-            <div class="logo-flujo" aria-label="Símbolo de flujo">
-                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M16 17 H48 V25 H24 V31 H44 V39 H24 V47 H48"
+        <!-- ENCABEZADO -->
+        <header class="encabezado">
+            <div class="marca">
+                <div class="logo">
+                    <svg
+                        viewBox="0 0 40 40"
                         fill="none"
-                        stroke="#17365D"
-                        stroke-width="4"
-                        stroke-linejoin="round"
-                    />
-                    <circle cx="12" cy="17" r="3" fill="#368AD4"/>
-                    <circle cx="52" cy="47" r="3" fill="#368AD4"/>
-                </svg>
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M8 12H32M8 20H27M8 28H32"
+                            stroke="#80BDFF"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                        />
+                        <circle cx="31" cy="20" r="3" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h2>Portal de Proyectos</h2>
+                    <p>Sistemas y herramientas</p>
+                </div>
             </div>
 
-            <div class="titulo-header">
-                <h1>Portal de Proyectos</h1>
-                <p>Sistemas y herramientas</p>
+            <div class="estado">
+                <span class="punto"></span>
+                Sistemas disponibles
             </div>
+        </header>
 
-        </div>
-
-        <div class="estado">
-            <span class="punto-verde"></span>
-            <span>Sistemas disponibles</span>
-        </div>
-    </header>
-
-    <!-- CONTENIDO PRINCIPAL -->
-
-    <main>
-
+        <!-- PRESENTACIÓN -->
         <section class="presentacion">
-            <div class="titulo-stellantis">STELLANTIS</div>
+            <div class="etiqueta">Centro de herramientas</div>
 
-            <h2>Centro de herramientas</h2>
+            <h1><span>STELLANTIS</span></h1>
+
+            <h2>Portal de herramientas</h2>
 
             <p>
-                Accedé a los sistemas de trabajo desde un único lugar.
-                <br>
-                Seleccioná la herramienta que necesitás utilizar.
+                Accedé desde un solo lugar a los sistemas de trabajo,
+                gestión y seguimiento de materiales.
             </p>
         </section>
 
-        <!-- TARJETAS DE PROYECTOS -->
+        <!-- SISTEMAS -->
+        <section>
+            <h2 class="seccion-titulo">Sistemas disponibles</h2>
 
-        <section class="proyectos">
+            <div class="tarjetas">
 
-            <!-- REPOSICIÓN -->
+                <!-- REPOSICIÓN -->
+                <article class="tarjeta">
+                    <div class="icono">🔄</div>
 
-            <article class="tarjeta">
-                <div class="icono">📦</div>
+                    <h3>Reposición</h3>
 
-                <h3>Reposición</h3>
+                    <p>
+                        Registrá solicitudes de reposición de materiales
+                        y consultá los pedidos pendientes de atención.
+                    </p>
 
-                <p>
-                    Consultá y gestioná las necesidades de reposición
-                    de diseños y piezas para mantener el abastecimiento
-                    de la línea.
-                </p>
+                    <a
+                        class="boton"
+                        href="https://nahuel-ivan.github.io/reposiciones/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ingresar <span class="flecha">→</span>
+                    </a>
+                </article>
 
-                <a
-                    class="boton"
-                    href="https://nahuel-ivan.github.io/reposiciones/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Ingresar
-                    <span class="flecha">→</span>
-                </a>
-            </article>
+                <!-- PEDIDOS / RICHERO -->
+                <article class="tarjeta">
+                    <div class="icono">📋</div>
 
-            <!-- PEDIDOS -->
+                    <h3>Pedidos al Richero</h3>
 
-            <article class="tarjeta">
-                <div class="icono">🔄</div>
+                    <p>
+                        Gestioná pedidos de materiales, consultá los
+                        bonos y realizá el seguimiento de las solicitudes.
+                    </p>
 
-                <h3>Pedidos</h3>
+                    <a
+                        class="boton"
+                        href="https://nahuel-ivan.github.io/Pedido_reach/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ingresar <span class="flecha">→</span>
+                    </a>
+                </article>
 
-                <p>
-                    Realizá pedidos de diseños y consultá la información
-                    para facilitar el seguimiento de las solicitudes
-                    de piezas.
-                </p>
+                <!-- RECORDATORIOS -->
+                <article class="tarjeta">
+                    <div class="icono">🔔</div>
 
-                <a
-                    class="boton"
-                    href="https://nahuel-ivan.github.io/Pedido_reach/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Ingresar
-                    <span class="flecha">→</span>
-                </a>
-            </article>
+                    <h3>Recordatorios</h3>
 
-            <!-- RECORDATORIOS -->
+                    <p>
+                        Registrá recordatorios con fechas para organizar
+                        tareas y consultar asuntos pendientes.
+                    </p>
 
-            <article class="tarjeta">
-                <div class="icono">🔔</div>
+                    <a
+                        class="boton"
+                        href="https://nahuel-ivan.github.io/Recordatorio/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ingresar <span class="flecha">→</span>
+                    </a>
+                </article>
 
-                <h3>Recordatorios</h3>
+                <!-- INVENTARIO -->
+                <article class="tarjeta">
+                    <div class="icono">📦</div>
 
-                <p>
-                    Organizá tareas y recordatorios para llevar un
-                    seguimiento de las actividades pendientes
-                    y sus fechas.
-                </p>
+                    <h3>Inventario</h3>
 
-                <a
-                    class="boton"
-                    href="https://nahuel-ivan.github.io/Recordatorio/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Ingresar
-                    <span class="flecha">→</span>
-                </a>
-            </article>
+                    <p>
+                        Consultá el stock de materiales por ubicación,
+                        registrá conteos físicos y revisá el inventario actual.
+                    </p>
 
-            <!-- INVENTARIO -->
+                    <a
+                        class="boton"
+                        href="https://nahuel-ivan.github.io/Inventario/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ingresar <span class="flecha">→</span>
+                    </a>
+                </article>
 
-            <article class="tarjeta">
-                <div class="icono">📋</div>
+                <!-- OBSERVACIONES DE ESTANTERÍAS -->
+                <article class="tarjeta">
+                    <div class="icono">📝</div>
 
-                <h3>Inventario</h3>
+                    <h3>Observaciones de Estanterías</h3>
 
-                <p>
-                    Consultá el inventario de piezas, revisá los diseños
-                    disponibles y accedé a la información del stock
-                    desde un único lugar.
-                </p>
+                    <p>
+                        Registrá observaciones sobre las estanterías,
+                        informá problemas detectados y consultá su seguimiento.
+                    </p>
 
-                <a
-                    class="boton"
-                    href="https://nahuel-ivan.github.io/Inventario/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Ingresar
-                    <span class="flecha">→</span>
-                </a>
-            </article>
+                    <a
+                        class="boton"
+                        href="https://nahuel-ivan.github.io/Observaciones/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ingresar <span class="flecha">→</span>
+                    </a>
+                </article>
 
-            <!-- OBSERVACIONES DE ESTANTERÍAS -->
+                <!-- STOCK FIJO -->
+                <article class="tarjeta">
+                    <div class="icono">🏭</div>
 
-            <article class="tarjeta">
-                <div class="icono">📝</div>
+                    <h3>Stock Fijo</h3>
 
-                <h3>Observaciones de Estanterías</h3>
+                    <p>
+                        Accedé a la herramienta de stock fijo para consultar
+                        y gestionar los materiales correspondientes.
+                    </p>
 
-                <p>
-                    Registrá observaciones sobre las estanterías,
-                    informá problemas detectados y consultá los
-                    comentarios registrados.
-                </p>
+                    <a
+                        class="boton"
+                        href="https://script.google.com/macros/s/AKfycbxqjU3Iv90J6C6wmC65vMwOXzaQHag3x_E7_CU-Ao3OGoKpCOS9HEl4K-szbfYn_4wYhQ/exec"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ingresar <span class="flecha">→</span>
+                    </a>
+                </article>
 
-                <a
-                    class="boton"
-                    href="https://nahuel-ivan.github.io/Observaciones/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Ingresar
-                    <span class="flecha">→</span>
-                </a>
-            </article>
-
+            </div>
         </section>
 
+        <!-- PIE -->
+        <footer>
+            <div>Portal de Proyectos · 2026</div>
+            <div class="firma">Desarrollado por Nahuel &amp; Ignacio</div>
+        </footer>
+
     </main>
-
-    <!-- PIE DE PÁGINA -->
-
-    <footer>
-        <div>Portal de Proyectos · 2026</div>
-        <div class="firma">Desarrollado por Nahuel &amp; Ignacio</div>
-    </footer>
-
 </body>
 </html>
