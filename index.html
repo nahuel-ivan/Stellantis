@@ -26,16 +26,8 @@
             min-height: 100vh;
             color: var(--blanco);
             background:
-                radial-gradient(
-                    circle at 15% 10%,
-                    rgba(32, 100, 173, 0.30),
-                    transparent 35%
-                ),
-                radial-gradient(
-                    circle at 90% 85%,
-                    rgba(32, 100, 173, 0.20),
-                    transparent 35%
-                ),
+                radial-gradient(circle at 15% 10%, rgba(32, 100, 173, 0.30), transparent 35%),
+                radial-gradient(circle at 90% 85%, rgba(32, 100, 173, 0.20), transparent 35%),
                 linear-gradient(135deg, #06101e, #0b1d33 55%, #071426);
             padding: 30px 20px;
         }
@@ -196,10 +188,9 @@
                 rgba(255, 255, 255, 0.025)
             );
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
-            transition:
-                transform 0.25s ease,
-                border-color 0.25s ease,
-                background 0.25s ease;
+            transition: transform 0.25s ease,
+                        border-color 0.25s ease,
+                        background 0.25s ease;
         }
 
         .tarjeta:hover {
@@ -351,25 +342,28 @@
 </head>
 
 <body>
+
     <main class="contenedor">
 
         <!-- ENCABEZADO -->
         <header class="encabezado">
+
             <div class="marca">
+
                 <div class="logo">
-                    <svg
-                        viewBox="0 0 40 40"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                    >
+                    <svg viewBox="0 0 40 40"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+
                         <path
                             d="M8 12H32M8 20H27M8 28H32"
                             stroke="#80BDFF"
                             stroke-width="3"
                             stroke-linecap="round"
                         />
+
                         <circle cx="31" cy="20" r="3" fill="#FFFFFF"/>
+
                     </svg>
                 </div>
 
@@ -377,17 +371,23 @@
                     <h2>Portal de Proyectos</h2>
                     <p>Sistemas y herramientas</p>
                 </div>
+
             </div>
 
             <div class="estado">
                 <span class="punto"></span>
                 Sistemas disponibles
             </div>
+
         </header>
+
 
         <!-- PRESENTACIÓN -->
         <section class="presentacion">
-            <div class="etiqueta">Centro de herramientas</div>
+
+            <div class="etiqueta">
+                Centro de herramientas
+            </div>
 
             <h1><span>STELLANTIS</span></h1>
 
@@ -397,16 +397,23 @@
                 Accedé desde un solo lugar a los sistemas de trabajo,
                 gestión y seguimiento de materiales.
             </p>
+
         </section>
+
 
         <!-- SISTEMAS -->
         <section>
-            <h2 class="seccion-titulo">Sistemas disponibles</h2>
+
+            <h2 class="seccion-titulo">
+                Sistemas disponibles
+            </h2>
 
             <div class="tarjetas">
 
+
                 <!-- REPOSICIÓN -->
                 <article class="tarjeta">
+
                     <div class="icono">🔄</div>
 
                     <h3>Reposición</h3>
@@ -418,13 +425,19 @@
 
                     <a class="boton"
                        href="https://nahuel-ivan.github.io/reposiciones/"
-                       target="_self">
+                       target="_blank"
+                       rel="noopener noreferrer">
+
                         Ingresar <span class="flecha">→</span>
+
                     </a>
+
                 </article>
 
-                <!-- PEDIDOS / RICHERO -->
+
+                <!-- PEDIDOS AL RICHERO -->
                 <article class="tarjeta">
+
                     <div class="icono">📋</div>
 
                     <h3>Pedidos al Richero</h3>
@@ -436,13 +449,19 @@
 
                     <a class="boton"
                        href="https://nahuel-ivan.github.io/Pedido_reach/"
-                       target="_self">
+                       target="_blank"
+                       rel="noopener noreferrer">
+
                         Ingresar <span class="flecha">→</span>
+
                     </a>
+
                 </article>
+
 
                 <!-- RECORDATORIOS -->
                 <article class="tarjeta">
+
                     <div class="icono">🔔</div>
 
                     <h3>Recordatorios</h3>
@@ -454,13 +473,19 @@
 
                     <a class="boton"
                        href="https://nahuel-ivan.github.io/Recordatorio/"
-                       target="_self">
+                       target="_blank"
+                       rel="noopener noreferrer">
+
                         Ingresar <span class="flecha">→</span>
+
                     </a>
+
                 </article>
+
 
                 <!-- INVENTARIO -->
                 <article class="tarjeta">
+
                     <div class="icono">📦</div>
 
                     <h3>Inventario</h3>
@@ -472,13 +497,19 @@
 
                     <a class="boton"
                        href="https://nahuel-ivan.github.io/Inventario/"
-                       target="_self">
+                       target="_blank"
+                       rel="noopener noreferrer">
+
                         Ingresar <span class="flecha">→</span>
+
                     </a>
+
                 </article>
+
 
                 <!-- OBSERVACIONES DE ESTANTERÍAS -->
                 <article class="tarjeta">
+
                     <div class="icono">📝</div>
 
                     <h3>Observaciones de Estanterías</h3>
@@ -490,13 +521,19 @@
 
                     <a class="boton"
                        href="https://nahuel-ivan.github.io/Observaciones/"
-                       target="_self">
+                       target="_blank"
+                       rel="noopener noreferrer">
+
                         Ingresar <span class="flecha">→</span>
+
                     </a>
+
                 </article>
+
 
                 <!-- STOCK FIJO -->
                 <article class="tarjeta">
+
                     <div class="icono">🏭</div>
 
                     <h3>Stock Fijo</h3>
@@ -508,20 +545,59 @@
 
                     <a class="boton"
                        href="https://script.google.com/macros/s/AKfycbxqjU3Iv90J6C6wmC65vMwOXzaQHag3x_E7_CU-Ao3OGoKpCOS9HEl4K-szbfYn_4wYhQ/exec"
-                       target="_self">
+                       target="_blank"
+                       rel="noopener noreferrer">
+
                         Ingresar <span class="flecha">→</span>
+
                     </a>
+
                 </article>
 
+
+                <!-- GPS INDUSTRIAL -->
+                <article class="tarjeta">
+
+                    <div class="icono">📍</div>
+
+                    <h3>GPS Industrial</h3>
+
+                    <p>
+                        Accedé al sistema de seguimiento GPS Industrial
+                        para consultar y gestionar los recorridos.
+                    </p>
+
+                    <a class="boton"
+                       href="https://nahuel-ivan.github.io/gps-industrial/inicio.html?v=2&amp;utm_source=chatgpt.com"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Ingresar <span class="flecha">→</span>
+
+                    </a>
+
+                </article>
+
+
             </div>
+
         </section>
+
 
         <!-- PIE -->
         <footer>
-            <div>Portal de Proyectos · 2026</div>
-            <div class="firma">Desarrollado por Nahuel &amp; Ignacio</div>
+
+            <div>
+                Portal de Proyectos · 2026
+            </div>
+
+            <div class="firma">
+                Desarrollado por Nahuel &amp; Ignacio
+            </div>
+
         </footer>
 
     </main>
+
 </body>
 </html>
