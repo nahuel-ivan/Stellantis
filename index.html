@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -26,16 +27,8 @@
             min-height: 100vh;
             color: var(--blanco);
             background:
-                radial-gradient(
-                    circle at 15% 10%,
-                    rgba(32, 100, 173, 0.30),
-                    transparent 35%
-                ),
-                radial-gradient(
-                    circle at 90% 85%,
-                    rgba(32, 100, 173, 0.20),
-                    transparent 35%
-                ),
+                radial-gradient(circle at 15% 10%, rgba(32, 100, 173, 0.30), transparent 35%),
+                radial-gradient(circle at 90% 85%, rgba(32, 100, 173, 0.20), transparent 35%),
                 linear-gradient(135deg, #06101e, #0b1d33 55%, #071426);
             padding: 30px 20px;
         }
@@ -46,7 +39,124 @@
             margin: 0 auto;
         }
 
-        /* ENCABEZADO */
+        /* ACCESO */
+
+        #pantallaAcceso {
+            min-height: calc(100vh - 60px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .caja-acceso {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 32px;
+            border: 1px solid rgba(180, 210, 245, 0.18);
+            border-radius: 20px;
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,0.09),
+                rgba(255,255,255,0.025)
+            );
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        .logo-acceso {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            border: 1px solid rgba(125,190,255,0.5);
+            border-radius: 17px;
+            background: rgba(78,165,255,0.12);
+            font-size: 30px;
+        }
+
+        .caja-acceso h1 {
+            font-size: 27px;
+            font-weight: 500;
+            letter-spacing: 3px;
+        }
+
+        .caja-acceso h1 span {
+            color: #80bdff;
+        }
+
+        .caja-acceso p {
+            margin: 12px 0 28px;
+            color: var(--texto-secundario);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .campo {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            color: #dce7f5;
+            font-size: 13px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(150,190,235,0.25);
+            border-radius: 9px;
+            outline: none;
+            background: rgba(0,0,0,0.20);
+            color: white;
+            font-size: 14px;
+        }
+
+        .campo input:focus {
+            border-color: #4ea5ff;
+            box-shadow: 0 0 0 3px rgba(78,165,255,0.10);
+        }
+
+        .btn-acceso {
+            width: 100%;
+            margin-top: 8px;
+            padding: 14px;
+            border: 1px solid rgba(100,175,255,0.4);
+            border-radius: 9px;
+            background: linear-gradient(135deg,#236bb0,#174575);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-acceso:hover {
+            background: linear-gradient(135deg,#3188d8,#205a91);
+        }
+
+        #mensajeError {
+            display: none;
+            margin-top: 16px;
+            color: #ff8585;
+            font-size: 13px;
+        }
+
+        .texto-acceso {
+            margin-top: 25px;
+            color: #8398b2;
+            font-size: 11px;
+        }
+
+        /* PORTAL */
+
+        #portal {
+            display: none;
+        }
 
         .encabezado {
             display: flex;
@@ -54,7 +164,7 @@
             align-items: center;
             gap: 20px;
             padding-bottom: 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            border-bottom: 1px solid rgba(255,255,255,0.12);
         }
 
         .marca {
@@ -69,9 +179,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(125, 190, 255, 0.5);
+            border: 1px solid rgba(125,190,255,0.5);
             border-radius: 14px;
-            background: rgba(78, 165, 255, 0.12);
+            background: rgba(78,165,255,0.12);
         }
 
         .logo svg {
@@ -91,6 +201,12 @@
             font-size: 12px;
         }
 
+        .derecha-encabezado {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
         .estado {
             display: flex;
             align-items: center;
@@ -105,7 +221,21 @@
             height: 8px;
             border-radius: 50%;
             background: #42d392;
-            box-shadow: 0 0 10px rgba(66, 211, 146, 0.5);
+            box-shadow: 0 0 10px rgba(66,211,146,0.5);
+        }
+
+        .btn-salir {
+            padding: 9px 13px;
+            border: 1px solid rgba(255,130,130,0.3);
+            border-radius: 8px;
+            background: rgba(255,100,100,0.08);
+            color: #ffb3b3;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-salir:hover {
+            background: rgba(255,100,100,0.18);
         }
 
         /* PRESENTACIÓN */
@@ -118,9 +248,9 @@
         .presentacion .etiqueta {
             display: inline-block;
             padding: 7px 13px;
-            border: 1px solid rgba(100, 175, 255, 0.28);
+            border: 1px solid rgba(100,175,255,0.28);
             border-radius: 30px;
-            background: rgba(78, 165, 255, 0.08);
+            background: rgba(78,165,255,0.08);
             color: #9ecfff;
             font-size: 11px;
             letter-spacing: 2px;
@@ -129,7 +259,7 @@
         }
 
         .presentacion h1 {
-            font-size: clamp(38px, 7vw, 68px);
+            font-size: clamp(38px,7vw,68px);
             font-weight: 300;
             letter-spacing: 9px;
             line-height: 1.2;
@@ -178,7 +308,7 @@
 
         .tarjetas {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(3,minmax(0,1fr));
             gap: 18px;
         }
 
@@ -188,27 +318,24 @@
             align-items: flex-start;
             min-height: 255px;
             padding: 25px;
-            border: 1px solid rgba(180, 210, 245, 0.13);
+            border: 1px solid rgba(180,210,245,0.13);
             border-radius: 17px;
             background: linear-gradient(
                 145deg,
-                rgba(255, 255, 255, 0.075),
-                rgba(255, 255, 255, 0.025)
+                rgba(255,255,255,0.075),
+                rgba(255,255,255,0.025)
             );
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
-            transition:
-                transform 0.25s ease,
-                border-color 0.25s ease,
-                background 0.25s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.10);
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
         }
 
         .tarjeta:hover {
             transform: translateY(-5px);
-            border-color: rgba(100, 175, 255, 0.45);
+            border-color: rgba(100,175,255,0.45);
             background: linear-gradient(
                 145deg,
-                rgba(78, 165, 255, 0.13),
-                rgba(255, 255, 255, 0.035)
+                rgba(78,165,255,0.13),
+                rgba(255,255,255,0.035)
             );
         }
 
@@ -219,9 +346,9 @@
             width: 48px;
             height: 48px;
             margin-bottom: 20px;
-            border: 1px solid rgba(100, 175, 255, 0.24);
+            border: 1px solid rgba(100,175,255,0.24);
             border-radius: 13px;
-            background: rgba(78, 165, 255, 0.10);
+            background: rgba(78,165,255,0.10);
             font-size: 23px;
         }
 
@@ -247,9 +374,9 @@
             gap: 20px;
             width: 100%;
             padding: 12px 15px;
-            border: 1px solid rgba(100, 175, 255, 0.32);
+            border: 1px solid rgba(100,175,255,0.32);
             border-radius: 9px;
-            background: rgba(35, 105, 180, 0.18);
+            background: rgba(35,105,180,0.18);
             color: #dceeff;
             text-decoration: none;
             font-size: 13px;
@@ -258,7 +385,7 @@
         }
 
         .boton:hover {
-            background: rgba(48, 132, 220, 0.35);
+            background: rgba(48,132,220,0.35);
         }
 
         .flecha {
@@ -271,8 +398,6 @@
             transform: translateX(4px);
         }
 
-        /* PIE */
-
         footer {
             display: flex;
             justify-content: space-between;
@@ -280,7 +405,7 @@
             gap: 15px;
             margin-top: 45px;
             padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.10);
+            border-top: 1px solid rgba(255,255,255,0.10);
             color: #8398b2;
             font-size: 11px;
         }
@@ -290,11 +415,9 @@
             letter-spacing: 0.3px;
         }
 
-        /* ADAPTACIÓN A PANTALLAS */
-
         @media (max-width: 900px) {
             .tarjetas {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(2,minmax(0,1fr));
             }
         }
 
@@ -316,9 +439,14 @@
                 font-size: 15px;
             }
 
+            .derecha-encabezado {
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 10px;
+            }
+
             .estado {
                 font-size: 10px;
-                padding-top: 5px;
             }
 
             .presentacion {
@@ -346,29 +474,83 @@
                 align-items: flex-start;
                 margin-top: 32px;
             }
+
+            .caja-acceso {
+                padding: 35px 23px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <main class="contenedor">
 
-        <!-- ENCABEZADO -->
+    <!-- PANTALLA DE ACCESO -->
+    <section id="pantallaAcceso">
+        <div class="caja-acceso">
+
+            <div class="logo-acceso">🔐</div>
+
+            <h1><span>STELLANTIS</span></h1>
+
+            <p>
+                Portal de Proyectos<br>
+                Ingresá tu usuario y código de acceso para continuar.
+            </p>
+
+            <form id="formularioAcceso">
+
+                <div class="campo">
+                    <label for="usuario">Usuario</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        placeholder="Ingresá tu usuario"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="clave">Código de acceso</label>
+                    <input
+                        type="password"
+                        id="clave"
+                        placeholder="Ingresá tu clave"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-acceso">
+                    INGRESAR AL PORTAL
+                </button>
+
+                <div id="mensajeError">
+                    Usuario o código incorrecto. Intentá nuevamente.
+                </div>
+
+            </form>
+
+            <div class="texto-acceso">
+                Portal de herramientas · Stellantis
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PORTAL COMPLETO -->
+    <main class="contenedor" id="portal">
+
         <header class="encabezado">
             <div class="marca">
                 <div class="logo">
-                    <svg
-                        viewBox="0 0 40 40"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M8 12H32M8 20H27M8 28H32"
-                            stroke="#80BDFF"
-                            stroke-width="3"
-                            stroke-linecap="round"
-                        />
+                    <svg viewBox="0 0 40 40" fill="none"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+                        <path d="M8 12H32M8 20H27M8 28H32"
+                              stroke="#80BDFF"
+                              stroke-width="3"
+                              stroke-linecap="round"/>
                         <circle cx="31" cy="20" r="3" fill="#FFFFFF"/>
                     </svg>
                 </div>
@@ -379,13 +561,18 @@
                 </div>
             </div>
 
-            <div class="estado">
-                <span class="punto"></span>
-                Sistemas disponibles
+            <div class="derecha-encabezado">
+                <div class="estado">
+                    <span class="punto"></span>
+                    Sistemas disponibles
+                </div>
+
+                <button class="btn-salir" onclick="cerrarSesion()">
+                    Cerrar sesión ↗
+                </button>
             </div>
         </header>
 
-        <!-- PRESENTACIÓN -->
         <section class="presentacion">
             <div class="etiqueta">Centro de herramientas</div>
 
@@ -399,13 +586,11 @@
             </p>
         </section>
 
-        <!-- SISTEMAS -->
         <section>
             <h2 class="seccion-titulo">Sistemas disponibles</h2>
 
             <div class="tarjetas">
 
-                <!-- REPOSICIÓN -->
                 <article class="tarjeta">
                     <div class="icono">🔄</div>
                     <h3>Reposición</h3>
@@ -420,7 +605,6 @@
                     </a>
                 </article>
 
-                <!-- PEDIDOS / RICHERO -->
                 <article class="tarjeta">
                     <div class="icono">📋</div>
                     <h3>Pedidos al Richero</h3>
@@ -435,7 +619,6 @@
                     </a>
                 </article>
 
-                <!-- RECORDATORIOS -->
                 <article class="tarjeta">
                     <div class="icono">🔔</div>
                     <h3>Recordatorios</h3>
@@ -450,7 +633,6 @@
                     </a>
                 </article>
 
-                <!-- INVENTARIO -->
                 <article class="tarjeta">
                     <div class="icono">📦</div>
                     <h3>Inventario</h3>
@@ -465,7 +647,6 @@
                     </a>
                 </article>
 
-                <!-- OBSERVACIONES DE ESTANTERÍAS -->
                 <article class="tarjeta">
                     <div class="icono">📝</div>
                     <h3>Observaciones de Estanterías</h3>
@@ -480,7 +661,6 @@
                     </a>
                 </article>
 
-                <!-- STOCK FIJO -->
                 <article class="tarjeta">
                     <div class="icono">🏭</div>
                     <h3>Stock Fijo</h3>
@@ -495,7 +675,6 @@
                     </a>
                 </article>
 
-                <!-- GPS INDUSTRIAL -->
                 <article class="tarjeta">
                     <div class="icono">📍</div>
                     <h3>GPS Industrial</h3>
@@ -513,12 +692,66 @@
             </div>
         </section>
 
-        <!-- PIE -->
         <footer>
             <div>Portal de Proyectos · 2026</div>
             <div class="firma">Desarrollado por Nahuel &amp; Ignacio</div>
         </footer>
 
     </main>
+
+    <script>
+        // DATOS DE ACCESO
+        const USUARIO_CORRECTO = "Admin";
+        const CLAVE_CORRECTA = "Admin1122";
+
+        const pantallaAcceso = document.getElementById("pantallaAcceso");
+        const portal = document.getElementById("portal");
+        const formulario = document.getElementById("formularioAcceso");
+        const mensajeError = document.getElementById("mensajeError");
+
+        function mostrarPortal() {
+            pantallaAcceso.style.display = "none";
+            portal.style.display = "block";
+        }
+
+        function mostrarAcceso() {
+            pantallaAcceso.style.display = "flex";
+            portal.style.display = "none";
+        }
+
+        formulario.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+
+            const usuario = document.getElementById("usuario").value.trim();
+            const clave = document.getElementById("clave").value;
+
+            if (
+                usuario === USUARIO_CORRECTO &&
+                clave === CLAVE_CORRECTA
+            ) {
+                sessionStorage.setItem("accesoStellantis", "true");
+                mensajeError.style.display = "none";
+                formulario.reset();
+                mostrarPortal();
+            } else {
+                mensajeError.style.display = "block";
+                document.getElementById("clave").value = "";
+                document.getElementById("clave").focus();
+            }
+        });
+
+        function cerrarSesion() {
+            sessionStorage.removeItem("accesoStellantis");
+            mostrarAcceso();
+        }
+
+        // RECUPERAR ACCESO DURANTE LA SESIÓN
+        if (sessionStorage.getItem("accesoStellantis") === "true") {
+            mostrarPortal();
+        } else {
+            mostrarAcceso();
+        }
+    </script>
+
 </body>
 </html>
