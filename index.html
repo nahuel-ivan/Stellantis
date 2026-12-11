@@ -1,786 +1,504 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stellantis | Portal de Proyectos</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        :root {
-            --azul-oscuro: #071426;
-            --azul: #12345a;
-            --celeste: #4ea5ff;
-            --blanco: #ffffff;
-            --texto: #dce7f5;
-            --texto-secundario: #a9bad0;
-        }
-
-        body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            min-height: 100vh;
-            color: var(--blanco);
-            background:
-                radial-gradient(circle at 15% 10%, rgba(32, 100, 173, 0.30), transparent 35%),
-                radial-gradient(circle at 90% 85%, rgba(32, 100, 173, 0.20), transparent 35%),
-                linear-gradient(135deg, #06101e, #0b1d33 55%, #071426);
-            padding: 30px 20px;
-        }
-
-        .contenedor {
-            width: 100%;
-            max-width: 1150px;
-            margin: 0 auto;
-        }
-
-        /* ACCESO */
-
-        #pantallaAcceso {
-            min-height: calc(100vh - 60px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .caja-acceso {
-            width: 100%;
-            max-width: 420px;
-            padding: 40px 32px;
-            border: 1px solid rgba(180, 210, 245, 0.18);
-            border-radius: 20px;
-            background: linear-gradient(
-                145deg,
-                rgba(255,255,255,0.09),
-                rgba(255,255,255,0.025)
-            );
-            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-            text-align: center;
-        }
-
-        .logo-acceso {
-            width: 65px;
-            height: 65px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 22px;
-            border: 1px solid rgba(125,190,255,0.5);
-            border-radius: 17px;
-            background: rgba(78,165,255,0.12);
-            font-size: 30px;
-        }
-
-        .caja-acceso h1 {
-            font-size: 27px;
-            font-weight: 500;
-            letter-spacing: 3px;
-        }
-
-        .caja-acceso h1 span {
-            color: #80bdff;
-        }
-
-        .caja-acceso p {
-            margin: 12px 0 28px;
-            color: var(--texto-secundario);
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .campo {
-            text-align: left;
-            margin-bottom: 18px;
-        }
-
-        .campo label {
-            display: block;
-            margin-bottom: 8px;
-            color: #dce7f5;
-            font-size: 13px;
-        }
-
-        .campo input {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid rgba(150,190,235,0.25);
-            border-radius: 9px;
-            outline: none;
-            background: rgba(0,0,0,0.20);
-            color: white;
-            font-size: 14px;
-        }
-
-        .campo input:focus {
-            border-color: #4ea5ff;
-            box-shadow: 0 0 0 3px rgba(78,165,255,0.10);
-        }
-
-        .btn-acceso {
-            width: 100%;
-            margin-top: 8px;
-            padding: 14px;
-            border: 1px solid rgba(100,175,255,0.4);
-            border-radius: 9px;
-            background: linear-gradient(135deg,#236bb0,#174575);
-            color: white;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .btn-acceso:hover {
-            background: linear-gradient(135deg,#3188d8,#205a91);
-        }
-
-        #mensajeError {
-            display: none;
-            margin-top: 16px;
-            color: #ff8585;
-            font-size: 13px;
-        }
-
-        .texto-acceso {
-            margin-top: 25px;
-            color: #8398b2;
-            font-size: 11px;
-        }
-
-        /* PORTAL */
-
-        #portal {
-            display: none;
-        }
-
-        .encabezado {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid rgba(255,255,255,0.12);
-        }
-
-        .marca {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .logo {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(125,190,255,0.5);
-            border-radius: 14px;
-            background: rgba(78,165,255,0.12);
-        }
-
-        .logo svg {
-            width: 30px;
-            height: 30px;
-        }
-
-        .marca h2 {
-            font-size: 17px;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-        }
-
-        .marca p {
-            margin-top: 4px;
-            color: var(--texto-secundario);
-            font-size: 12px;
-        }
-
-        .derecha-encabezado {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .estado {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #c8d8e9;
-            font-size: 12px;
-            white-space: nowrap;
-        }
-
-        .punto {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #42d392;
-            box-shadow: 0 0 10px rgba(66,211,146,0.5);
-        }
-
-        .btn-salir {
-            padding: 9px 13px;
-            border: 1px solid rgba(255,130,130,0.3);
-            border-radius: 8px;
-            background: rgba(255,100,100,0.08);
-            color: #ffb3b3;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .btn-salir:hover {
-            background: rgba(255,100,100,0.18);
-        }
-
-        /* PRESENTACIÓN */
-
-        .presentacion {
-            text-align: center;
-            padding: 65px 15px 45px;
-        }
-
-        .presentacion .etiqueta {
-            display: inline-block;
-            padding: 7px 13px;
-            border: 1px solid rgba(100,175,255,0.28);
-            border-radius: 30px;
-            background: rgba(78,165,255,0.08);
-            color: #9ecfff;
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-
-        .presentacion h1 {
-            font-size: clamp(38px,7vw,68px);
-            font-weight: 300;
-            letter-spacing: 9px;
-            line-height: 1.2;
-        }
-
-        .presentacion h1 span {
-            color: #80bdff;
-            font-weight: 600;
-        }
-
-        .presentacion h2 {
-            margin-top: 17px;
-            font-size: 22px;
-            font-weight: 400;
-            color: var(--texto);
-        }
-
-        .presentacion p {
-            max-width: 580px;
-            margin: 12px auto 0;
-            color: var(--texto-secundario);
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        /* TARJETAS */
-
-        .seccion-titulo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 20px;
-            color: #eaf3ff;
-            font-size: 15px;
-            font-weight: 500;
-        }
-
-        .seccion-titulo::before {
-            content: "";
-            display: block;
-            width: 4px;
-            height: 19px;
-            border-radius: 5px;
-            background: var(--celeste);
-        }
-
-        .tarjetas {
-            display: grid;
-            grid-template-columns: repeat(3,minmax(0,1fr));
-            gap: 18px;
-        }
-
-        .tarjeta {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            min-height: 255px;
-            padding: 25px;
-            border: 1px solid rgba(180,210,245,0.13);
-            border-radius: 17px;
-            background: linear-gradient(
-                145deg,
-                rgba(255,255,255,0.075),
-                rgba(255,255,255,0.025)
-            );
-            box-shadow: 0 10px 30px rgba(0,0,0,0.10);
-            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-        }
-
-        .tarjeta:hover {
-            transform: translateY(-5px);
-            border-color: rgba(100,175,255,0.45);
-            background: linear-gradient(
-                145deg,
-                rgba(78,165,255,0.13),
-                rgba(255,255,255,0.035)
-            );
-        }
-
-        .icono {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 48px;
-            height: 48px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(100,175,255,0.24);
-            border-radius: 13px;
-            background: rgba(78,165,255,0.10);
-            font-size: 23px;
-        }
-
-        .tarjeta h3 {
-            margin-bottom: 11px;
-            color: #f5f9ff;
-            font-size: 17px;
-            font-weight: 600;
-        }
-
-        .tarjeta p {
-            flex: 1;
-            margin-bottom: 22px;
-            color: var(--texto-secundario);
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .boton {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid rgba(100,175,255,0.32);
-            border-radius: 9px;
-            background: rgba(35,105,180,0.18);
-            color: #dceeff;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            transition: background 0.2s ease;
-        }
-
-        .boton:hover {
-            background: rgba(48,132,220,0.35);
-        }
-
-        .flecha {
-            color: #8dc5ff;
-            font-size: 19px;
-            transition: transform 0.2s ease;
-        }
-
-        .boton:hover .flecha {
-            transform: translateX(4px);
-        }
-
-        footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-top: 45px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.10);
-            color: #8398b2;
-            font-size: 11px;
-        }
-
-        footer .firma {
-            color: #a9bad0;
-            letter-spacing: 0.3px;
-        }
-
-        @media (max-width: 900px) {
-            .tarjetas {
-                grid-template-columns: repeat(2,minmax(0,1fr));
-            }
-        }
-
-        @media (max-width: 560px) {
-            body {
-                padding: 20px 14px;
-            }
-
-            .encabezado {
-                align-items: flex-start;
-            }
-
-            .logo {
-                width: 42px;
-                height: 42px;
-            }
-
-            .marca h2 {
-                font-size: 15px;
-            }
-
-            .derecha-encabezado {
-                flex-direction: column;
-                align-items: flex-end;
-                gap: 10px;
-            }
-
-            .estado {
-                font-size: 10px;
-            }
-
-            .presentacion {
-                padding: 50px 5px 35px;
-            }
-
-            .presentacion h1 {
-                letter-spacing: 5px;
-            }
-
-            .presentacion h2 {
-                font-size: 19px;
-            }
-
-            .tarjetas {
-                grid-template-columns: 1fr;
-            }
-
-            .tarjeta {
-                min-height: 230px;
-            }
-
-            footer {
-                flex-direction: column;
-                align-items: flex-start;
-                margin-top: 32px;
-            }
-
-            .caja-acceso {
-                padding: 35px 23px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stellantis | Portal de Proyectos</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #071426;
+    color: white;
+    min-height: 100vh;
+}
+
+/* PANTALLA DE ACCESO */
+#loginScreen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #061426, #102d50);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 18px;
+    background: #10243d;
+    box-shadow: 0 15px 40px rgba(0,0,0,.4);
+    text-align: center;
+}
+
+.login-box h1 {
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: #a9bdd3;
+    margin-bottom: 30px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #315171;
+    border-radius: 8px;
+    background: #071426;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #0077c8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #0095ed;
+}
+
+#error {
+    color: #ff7777;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* PORTAL PRINCIPAL */
+#portal {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 5%;
+    background: linear-gradient(135deg, #071426, #102d50);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+/* LOGO STELLANTIS */
+.logo-stellantis {
+    width: 280px;
+    max-width: 85%;
+    margin: 0 auto;
+}
+
+.logo-stellantis img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.logout {
+    padding: 10px 18px;
+    border: 1px solid #54718f;
+    border-radius: 7px;
+    color: white;
+    background: transparent;
+    cursor: pointer;
+}
+
+.logout:hover {
+    background: #1d4166;
+}
+
+/* TITULOS */
+.main-title {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a9bdd3;
+    margin-bottom: 40px;
+    font-size: 15px;
+}
+
+/* TARJETAS */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 175px;
+    padding: 25px;
+    background: rgba(20, 48, 78, .95);
+    border: 1px solid #294967;
+    border-radius: 13px;
+    text-decoration: none;
+    color: white;
+    transition: .25s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    background: #1a416b;
+    border-color: #168bd0;
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+.project-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.project-card h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: #afc2d7;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.open-label {
+    margin-top: 20px;
+    color: #48b8ff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* PIE */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    color: #8198b1;
+    font-size: 12px;
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    #portal {
+        padding: 25px 18px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    .main-title {
+        font-size: 24px;
+    }
+
+    .login-box {
+        padding: 30px 22px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- PANTALLA DE ACCESO -->
-    <section id="pantallaAcceso">
-        <div class="caja-acceso">
+<!-- ACCESO -->
+<div id="loginScreen">
 
-            <div class="logo-acceso">🔐</div>
+    <div class="login-box">
 
-            <h1><span>STELLANTIS</span></h1>
+        <h1>STELLANTIS</h1>
+        <p>Portal de Proyectos</p>
 
-            <p>
-                Portal de Proyectos<br>
-                Ingresá tu usuario y código de acceso para continuar.
-            </p>
+        <input
+            type="text"
+            id="username"
+            placeholder="Usuario"
+        >
 
-            <form id="formularioAcceso">
+        <input
+            type="password"
+            id="password"
+            placeholder="Contraseña"
+        >
 
-                <div class="campo">
-                    <label for="usuario">Usuario</label>
-                    <input
-                        type="text"
-                        id="usuario"
-                        placeholder="Ingresá tu usuario"
-                        autocomplete="username"
-                        required
-                    >
-                </div>
+        <button onclick="login()">INGRESAR</button>
 
-                <div class="campo">
-                    <label for="clave">Código de acceso</label>
-                    <input
-                        type="password"
-                        id="clave"
-                        placeholder="Ingresá tu clave"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
+        <div id="error"></div>
 
-                <button type="submit" class="btn-acceso">
-                    INGRESAR AL PORTAL
-                </button>
+    </div>
 
-                <div id="mensajeError">
-                    Usuario o código incorrecto. Intentá nuevamente.
-                </div>
+</div>
 
-            </form>
 
-            <div class="texto-acceso">
-                Portal de herramientas · Stellantis
-            </div>
+<!-- PORTAL -->
+<div id="portal">
 
+    <header>
+
+        <div class="logo-stellantis">
+            <img
+                src="logo-stellantis.png"
+                alt="Logo Stellantis"
+            >
         </div>
-    </section>
 
-    <!-- PORTAL COMPLETO -->
-    <main class="contenedor" id="portal">
+        <button class="logout" onclick="logout()">
+            Cerrar sesión
+        </button>
 
-        <header class="encabezado">
-            <div class="marca">
-                <div class="logo">
-                    <svg viewBox="0 0 40 40" fill="none"
-                         xmlns="http://www.w3.org/2000/svg"
-                         aria-hidden="true">
-                        <path d="M8 12H32M8 20H27M8 28H32"
-                              stroke="#80BDFF"
-                              stroke-width="3"
-                              stroke-linecap="round"/>
-                        <circle cx="31" cy="20" r="3" fill="#FFFFFF"/>
-                    </svg>
-                </div>
+    </header>
 
-                <div>
-                    <h2>Portal de Proyectos</h2>
-                    <p>Sistemas y herramientas</p>
-                </div>
+
+    <h1 class="main-title">PORTAL DE PROYECTOS</h1>
+
+    <p class="subtitle">
+        Acceso a herramientas y sistemas de gestión
+    </p>
+
+
+    <div class="projects">
+
+        <!-- REPOSICIONES -->
+        <a class="project-card"
+           href="https://nahuel-ivan.github.io/reposiciones/"
+           target="_blank">
+
+            <div>
+                <div class="project-icon">📦</div>
+                <h2>Reposiciones</h2>
+                <p>Gestión de reposición de materiales mediante códigos QR.</p>
             </div>
 
-            <div class="derecha-encabezado">
-                <div class="estado">
-                    <span class="punto"></span>
-                    Sistemas disponibles
-                </div>
+            <div class="open-label">ABRIR SISTEMA →</div>
+        </a>
 
-                <button class="btn-salir" onclick="cerrarSesion()">
-                    Cerrar sesión ↗
-                </button>
+
+        <!-- RICHERO -->
+        <a class="project-card"
+           href="https://nahuel-ivan.github.io/Pedido_reach/"
+           target="_blank">
+
+            <div>
+                <div class="project-icon">📝</div>
+                <h2>Pedidos al Richero</h2>
+                <p>Solicitud y seguimiento de pedidos de materiales.</p>
             </div>
-        </header>
 
-        <section class="presentacion">
-            <div class="etiqueta">Centro de herramientas</div>
+            <div class="open-label">ABRIR SISTEMA →</div>
+        </a>
 
-            <h1><span>STELLANTIS</span></h1>
 
-            <h2>Portal de herramientas</h2>
+        <!-- RECORDATORIOS -->
+        <a class="project-card"
+           href="https://nahuel-ivan.github.io/Recordatorio/"
+           target="_blank">
 
-            <p>
-                Accedé desde un solo lugar a los sistemas de trabajo,
-                gestión y seguimiento de materiales.
-            </p>
-        </section>
-
-        <section>
-            <h2 class="seccion-titulo">Sistemas disponibles</h2>
-
-            <div class="tarjetas">
-
-                <article class="tarjeta">
-                    <div class="icono">🔄</div>
-                    <h3>Reposición</h3>
-                    <p>
-                        Registrá solicitudes de reposición de materiales
-                        y consultá los pedidos pendientes de atención.
-                    </p>
-                    <a class="boton"
-                       href="https://nahuel-ivan.github.io/reposiciones/"
-                       target="_self">
-                        Ingresar <span class="flecha">→</span>
-                    </a>
-                </article>
-
-                <article class="tarjeta">
-                    <div class="icono">📋</div>
-                    <h3>Pedidos al Richero</h3>
-                    <p>
-                        Gestioná pedidos de materiales, consultá los
-                        bonos y realizá el seguimiento de las solicitudes.
-                    </p>
-                    <a class="boton"
-                       href="https://nahuel-ivan.github.io/Pedido_reach/"
-                       target="_self">
-                        Ingresar <span class="flecha">→</span>
-                    </a>
-                </article>
-
-                <article class="tarjeta">
-                    <div class="icono">🔔</div>
-                    <h3>Recordatorios</h3>
-                    <p>
-                        Registrá recordatorios con fechas para organizar
-                        tareas y consultar asuntos pendientes.
-                    </p>
-                    <a class="boton"
-                       href="https://nahuel-ivan.github.io/Recordatorio/"
-                       target="_self">
-                        Ingresar <span class="flecha">→</span>
-                    </a>
-                </article>
-
-                <article class="tarjeta">
-                    <div class="icono">📦</div>
-                    <h3>Inventario</h3>
-                    <p>
-                        Consultá el stock de materiales por ubicación,
-                        registrá conteos físicos y revisá el inventario actual.
-                    </p>
-                    <a class="boton"
-                       href="https://nahuel-ivan.github.io/Inventario/"
-                       target="_self">
-                        Ingresar <span class="flecha">→</span>
-                    </a>
-                </article>
-
-                <article class="tarjeta">
-                    <div class="icono">📝</div>
-                    <h3>Observaciones de Estanterías</h3>
-                    <p>
-                        Registrá observaciones sobre las estanterías,
-                        informá problemas detectados y consultá su seguimiento.
-                    </p>
-                    <a class="boton"
-                       href="https://nahuel-ivan.github.io/Observaciones/"
-                       target="_self">
-                        Ingresar <span class="flecha">→</span>
-                    </a>
-                </article>
-
-                <article class="tarjeta">
-                    <div class="icono">🏭</div>
-                    <h3>Stock Fijo</h3>
-                    <p>
-                        Accedé a la herramienta de stock fijo para consultar
-                        y gestionar los materiales correspondientes.
-                    </p>
-                    <a class="boton"
-                       href="https://script.google.com/macros/s/AKfycbxqjU3Iv90J6C6wmC65vMwOXzaQHag3x_E7_CU-Ao3OGoKpCOS9HEl4K-szbfYn_4wYhQ/exec"
-                       target="_self">
-                        Ingresar <span class="flecha">→</span>
-                    </a>
-                </article>
-
-                <article class="tarjeta">
-                    <div class="icono">📍</div>
-                    <h3>GPS Industrial</h3>
-                    <p>
-                        Accedé al sistema de seguimiento GPS Industrial
-                        para consultar y gestionar los recorridos.
-                    </p>
-                    <a class="boton"
-                       href="https://nahuel-ivan.github.io/gps-industrial/inicio.html?v=2&amp;utm_source=chatgpt.com"
-                       target="_self">
-                        Ingresar <span class="flecha">→</span>
-                    </a>
-                </article>
-
-                <!-- NUEVO SISTEMA: TD -->
-                <article class="tarjeta">
-                    <div class="icono">📑</div>
-                    <h3>TD</h3>
-                    <p>
-                        Accedé al sistema TD para consultar y gestionar
-                        la información correspondiente a los materiales.
-                    </p>
-                    <a class="boton"
-                       href="https://nahuel-ivan.github.io/TD/"
-                       target="_self">
-                        Ingresar <span class="flecha">→</span>
-                    </a>
-                </article>
-
-                <!-- NUEVO SISTEMA: HORAS EXTRAS -->
-                <article class="tarjeta">
-                    <div class="icono">⏱️</div>
-                    <h3>Control de Horas Extras</h3>
-                    <p>
-                        Registrá y consultá las horas extras de los operarios,
-                        realizá seguimientos y revisá el historial de registros.
-                    </p>
-                    <a class="boton"
-                       href="https://nahuel-ivan.github.io/HorasExtras/"
-                       target="_self">
-                        Ingresar <span class="flecha">→</span>
-                    </a>
-                </article>
-
+            <div>
+                <div class="project-icon">🔔</div>
+                <h2>Recordatorios</h2>
+                <p>Registro y seguimiento de tareas y recordatorios.</p>
             </div>
-        </section>
 
-        <footer>
-            <div>Portal de Proyectos · 2026</div>
-            <div class="firma">Desarrollado por Nahuel &amp; Ignacio</div>
-        </footer>
+            <div class="open-label">ABRIR SISTEMA →</div>
+        </a>
 
-    </main>
 
-    <script>
-        // DATOS DE ACCESO
-        const USUARIO_CORRECTO = "Admin";
-        const CLAVE_CORRECTA = "Admin1122";
+        <!-- INVENTARIO -->
+        <a class="project-card"
+           href="https://nahuel-ivan.github.io/Inventario/"
+           target="_blank">
 
-        const pantallaAcceso = document.getElementById("pantallaAcceso");
-        const portal = document.getElementById("portal");
-        const formulario = document.getElementById("formularioAcceso");
-        const mensajeError = document.getElementById("mensajeError");
+            <div>
+                <div class="project-icon">📊</div>
+                <h2>Inventario</h2>
+                <p>Consulta y control de inventario de materiales.</p>
+            </div>
 
-        function mostrarPortal() {
-            pantallaAcceso.style.display = "none";
-            portal.style.display = "block";
-        }
+            <div class="open-label">ABRIR SISTEMA →</div>
+        </a>
 
-        function mostrarAcceso() {
-            pantallaAcceso.style.display = "flex";
-            portal.style.display = "none";
-        }
 
-        formulario.addEventListener("submit", function(evento) {
-            evento.preventDefault();
+        <!-- OBSERVACIONES -->
+        <a class="project-card"
+           href="https://nahuel-ivan.github.io/Observaciones/"
+           target="_blank">
 
-            const usuario = document.getElementById("usuario").value.trim();
-            const clave = document.getElementById("clave").value;
+            <div>
+                <div class="project-icon">📋</div>
+                <h2>Observaciones de Estanterías</h2>
+                <p>Registro y seguimiento de observaciones en estanterías.</p>
+            </div>
 
-            if (
-                usuario === USUARIO_CORRECTO &&
-                clave === CLAVE_CORRECTA
-            ) {
-                sessionStorage.setItem("accesoStellantis", "true");
-                mensajeError.style.display = "none";
-                formulario.reset();
-                mostrarPortal();
-            } else {
-                mensajeError.style.display = "block";
-                document.getElementById("clave").value = "";
-                document.getElementById("clave").focus();
-            }
-        });
+            <div class="open-label">ABRIR SISTEMA →</div>
+        </a>
 
-        function cerrarSesion() {
-            sessionStorage.removeItem("accesoStellantis");
-            mostrarAcceso();
-        }
 
-        // RECUPERAR ACCESO DURANTE LA SESIÓN
-        if (sessionStorage.getItem("accesoStellantis") === "true") {
-            mostrarPortal();
-        } else {
-            mostrarAcceso();
-        }
-    </script>
+        <!-- STOCK FIJO -->
+        <a class="project-card"
+           href="https://script.google.com/macros/s/AKfycbxqjU3Iv90J6C6wmC65vMwOXzaQHag3x_E7_CU-Ao3OGoKpCOS9HEl4K-szbfYn_4wYhQ/exec"
+           target="_blank">
+
+            <div>
+                <div class="project-icon">🏷️</div>
+                <h2>Stock Fijo</h2>
+                <p>Consulta y gestión de materiales de stock fijo.</p>
+            </div>
+
+            <div class="open-label">ABRIR SISTEMA →</div>
+        </a>
+
+
+        <!-- GPS INDUSTRIAL -->
+        <a class="project-card"
+           href="https://nahuel-ivan.github.io/gps-industrial/inicio.html?v=2"
+           target="_blank">
+
+            <div>
+                <div class="project-icon">🚜</div>
+                <h2>GPS Industrial</h2>
+                <p>Seguimiento de vehículos industriales en planta.</p>
+            </div>
+
+            <div class="open-label">ABRIR SISTEMA →</div>
+        </a>
+
+
+        <!-- TD -->
+        <a class="project-card"
+           href="https://nahuel-ivan.github.io/TD/"
+           target="_blank">
+
+            <div>
+                <div class="project-icon">📄</div>
+                <h2>TD</h2>
+                <p>Consulta y gestión de TD.</p>
+            </div>
+
+            <div class="open-label">ABRIR SISTEMA →</div>
+        </a>
+
+
+        <!-- HORAS EXTRAS -->
+        <a class="project-card"
+           href="https://nahuel-ivan.github.io/HorasExtras/"
+           target="_blank">
+
+            <div>
+                <div class="project-icon">⏱️</div>
+                <h2>Control de Horas Extras</h2>
+                <p>Registro y seguimiento de horas extras del personal.</p>
+            </div>
+
+            <div class="open-label">ABRIR SISTEMA →</div>
+        </a>
+
+    </div>
+
+
+    <footer>
+        STELLANTIS | PORTAL DE PROYECTOS
+        <br><br>
+        Nahuel e Ignacio
+    </footer>
+
+</div>
+
+
+<script>
+
+/* INICIAR SESIÓN */
+function login() {
+
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value;
+
+    if (user === "Admin" && pass === "Admin1122") {
+
+        sessionStorage.setItem("accesoStellantis", "true");
+
+        mostrarPortal();
+
+    } else {
+
+        document.getElementById("error").textContent =
+            "Usuario o contraseña incorrectos.";
+
+    }
+}
+
+
+/* MOSTRAR PORTAL */
+function mostrarPortal() {
+
+    document.getElementById("loginScreen").style.display = "none";
+
+    document.getElementById("portal").style.display = "block";
+
+}
+
+
+/* CERRAR SESIÓN */
+function logout() {
+
+    sessionStorage.removeItem("accesoStellantis");
+
+    document.getElementById("portal").style.display = "none";
+
+    document.getElementById("loginScreen").style.display = "flex";
+
+    document.getElementById("username").value = "";
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("error").textContent = "";
+
+}
+
+
+/* ENTER PARA INGRESAR */
+document.getElementById("password").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        login();
+    }
+
+});
+
+
+/* MANTENER SESIÓN */
+if (sessionStorage.getItem("accesoStellantis") === "true") {
+
+    mostrarPortal();
+
+}
+
+</script>
 
 </body>
 </html>
